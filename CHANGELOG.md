@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.8
+
+- Remove the hover label from the NOTR menu bar icon. NOTR used the same kind of AppKit tooltip as LIMTR and SOURCR, where the app label could linger on the desktop after the panel was closed.
+- Keep NOTR identifiable with an explicit accessibility label on the status button. The icon’s name is available to assistive technology without asking macOS to display it on mouse hover.
+- The note icon remains a normal menu bar control. One click opens the quick note panel, and another click follows the controller’s existing close behavior.
+- The change is in status item setup. The app leaves the button’s native tooltip unset at launch, so there is no NOTR hover bubble from that button to dismiss in a later interaction.
+- Opening and closing the notes panel keeps the established AppKit behavior, including its existing handling of pinning and detachment. No new timer or mouse monitor is involved in the change.
+- The editor and saved notes use the same storage and appearance as before. This release reaches the status icon only and requires no migration of existing notes or settings.
+- Help attached to controls in the notes panel remains available. Removing the status button’s tooltip affects hovering over the global macOS menu bar icon.
+- Both bundle version fields advance to 1.8. The release uses the existing DMG builder and installer, with launch verification from /Applications/NOTR.app and a GitHub asset for this version.
+
 ## 1.7
 
 - Fixed a redraw issue that could briefly blank the final line of a note when inserting or deleting text higher up. The line could return as the editor settled, even though its text remained in the note.
