@@ -83,7 +83,7 @@ final class StatusPanelController: NSObject, NSWindowDelegate {
             )
             image?.isTemplate = true
             button.image = image
-            button.toolTip = "NOTR"
+            button.setAccessibilityLabel("NOTR")
             button.target = self
             button.action = #selector(statusItemClicked(_:))
             button.sendAction(on: [.leftMouseUp])
